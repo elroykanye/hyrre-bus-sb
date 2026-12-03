@@ -1,6 +1,6 @@
 package com.skye8.elroykanye.hyrrebus.business.service.impl;
 
-import com.skye8.elroykanye.hyrrebus.data.repository.TravelScheduleRepository;
+import com.skye8.elroykanye.hyrrebus.business.service.TravelScheduleService;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,5 +11,5 @@ import org.springframework.stereotype.Service;
 
 @Service
 @AllArgsConstructor
-public class TravelScheduleServiceImpl {
+public class TravelScheduleServiceImpl implements TravelScheduleService {
 }

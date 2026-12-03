@@ -35,8 +35,8 @@ public class AgencyServiceImpl implements AgencyService {
         // set the parent ref
         agency.setAgencyAddress(agencyAddress);
 
-        if(agencyRepository.existsById(agency.getAgencyId())) {
-            throw new EntityException.EntityAlreadyExistsException("agency", agency.getAgencyId());
+        if (agencyRepository.findByAgencyName(newAgency.getName()).isPresent()) {
+            throw new EntityException.EntityAlreadyExistsException("agency", newAgency.getName());
         }
         agencyRepository.save(agency);
         return "Agency added successfully";
@@ -60,6 +60,9 @@ public class AgencyServiceImpl implements AgencyService {
     public boolean updateAgency(AgencyRequest updatedAgency) {
         boolean updated = false;
         Optional<Agency> agencyOptional = agencyRepository.findByAgencyName(updatedAgency.getName());
+        if (agencyOptional.isEmpty()) {
+            return false;
+        }
         try {
             agencyOptional.ifPresent(agency -> {
                 AgencyAddress repoAgencyAddress = agency.getAgencyAddress();
